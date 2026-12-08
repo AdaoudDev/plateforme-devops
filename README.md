@@ -17,3 +17,8 @@ kubectl --context kind-plateforme -n argocd port-forward svc/argocd-server 8443:
 ```bash
 terraform plan -var-file=plateforme.tfvars
 ```
+
+- Pour vérifier : 
+```bash
+curl -fsSL https://raw.githubusercontent.com/DeepSnowNeeL/devops-avance-support/main/verifier.sh | bash
+```
