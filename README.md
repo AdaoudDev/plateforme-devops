@@ -1,4 +1,5 @@
 # Notes Ahmad 
+NB : tous ce passe au niveau de infra/ pour les commandes
 - Lancer le projet avec :
 ```bash 
 terraform init && terraform apply
