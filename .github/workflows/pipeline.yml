@@ -33,3 +33,8 @@ jobs:
         run: |
           repository=$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')
           docker push "ghcr.io/${repository}:${GITHUB_SHA::8}"
+
+      - name: Kustomize edit
+        run: |
+          repository=$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')
+          kustomize edit set image "api=ghcr.io/${repository}:${GITHUB_SHA::8}"
