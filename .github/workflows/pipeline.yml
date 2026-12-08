@@ -37,4 +37,5 @@ jobs:
       - name: Kustomize edit
         run: |
           repository=$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')
+          cd deploy/overlays/prod
           kustomize edit set image "api=ghcr.io/${repository}:${GITHUB_SHA::8}"
