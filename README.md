@@ -2,7 +2,7 @@
 NB : tous ce passe au niveau de infra/ pour les commandes
 - Lancer le projet avec :
 ```bash 
-terraform init && terraform apply
+terraform init && terraform apply -var-file=plateforme.tfvars
 ```
 - Commande pour obtenir le mot de passe ArgoCD : 
 ```bash
