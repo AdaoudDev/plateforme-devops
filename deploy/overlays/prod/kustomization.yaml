@@ -5,8 +5,8 @@ resources:
   - ../../base
 images:
   - name: api
-    newName: api
-    newTag: initial
+    newName: ghcr.io/adaouddev/plateforme-devops
+    newTag: 7dca5ed8
 replicas:
   - name: api
     count: 2
