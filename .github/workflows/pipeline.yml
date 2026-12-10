@@ -35,7 +35,7 @@ jobs:
           repository=$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')
           docker buildx build --platform linux/amd64,linux/arm64 \
             --tag ghcr.io/${repository}:${GITHUB_SHA::8} \
-            --push .
+            --push ./app
 
 
       - name: Kustomize edit
