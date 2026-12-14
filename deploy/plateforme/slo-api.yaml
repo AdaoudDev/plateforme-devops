@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-api
+  labels:
+    release: supervision
+spec:
+  groups:
+    - name: slo-api
+      rules:
+        - record: BudgetErrorCalcul
+          expr: 'sum(rate(http_requests_total{namespace="dev",status=~"5.."}[2m])) / sum(rate(http_requests_total{namespace="dev"}[2m]))'
+        - alert: BudgetErreurApi
+          expr: 'BudgetErrorCalcul > 0.144'
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Budget d'erreur dépassé pour l'API"
