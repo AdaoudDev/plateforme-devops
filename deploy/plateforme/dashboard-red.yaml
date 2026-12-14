@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tableau-de-bord-api
+  labels:
+    grafana_dashboard: "1"
+data:
+  api-red.json: |
+    {
+      "title": "Dashboard API RED",
+      "panels": [
+        {
+          "type": "timeseries",
+          "title": "Rate",
+          "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [
+            { "expr": "sum by (namespace) (rate(http_requests_total[1m]))", "legendFormat": "{{namespace}}", "refId": "A" }
+          ]
+        },
+        {
+          "type": "timeseries",
+          "title": "Errors",
+          "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [
+            { "expr": "sum(rate(http_requests_total{status=~\"5..\"}[1m]))/sum(rate(http_requests_total[1m]))", "legendFormat": "Errors", "refId": "A" }
+          ]
+        },
+        {
+          "type": "timeseries",
+          "title": "Duration",
+          "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "targets": [
+            { "expr": "histogram_quantile(0.95, sum by (le, namespace) (rate(http_request_duration_seconds_bucket[1m])))", "legendFormat": "{{namespace}}", "refId": "A" }
+          ]
+        }
+    
+    
+      ]
+    }
