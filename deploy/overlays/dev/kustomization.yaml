@@ -7,7 +7,7 @@ resources:
 images:
 - name: api
   newName: ghcr.io/adaouddev/plateforme-devops
-  newTag: 7dca5ed8
+  newTag: d00bd59f
 replicas:
 - count: 1
   name: api
